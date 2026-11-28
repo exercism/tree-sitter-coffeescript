@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the tree-sitter CLI
+        run: npm install -g tree-sitter-cli@0.25.10
+      - name: Generate the parser
+        run: tree-sitter generate
+      - name: Check that the committed parser is up to date
+        run: git diff --exit-code -- src
+      - name: Run the corpus tests
+        run: tree-sitter test

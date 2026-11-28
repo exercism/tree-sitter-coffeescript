@@ -1,0 +1,157 @@
+================================================================================
+Class with constructor, methods and static members
+================================================================================
+class SpaceAge
+  EARTH_SECONDS = 31557600
+
+  constructor: (@seconds) ->
+
+  @onEarth: (seconds) ->
+    seconds / EARTH_SECONDS
+
+  onMercury: -> @onEarth @seconds / 0.2408467
+
+module.exports = SpaceAge
+
+---
+
+(source_file
+  (class
+    (identifier)
+    (block
+      (assignment
+        (identifier)
+        (number))
+      (implicit_object
+        (pair
+          (property_identifier)
+          (function
+            (parameters
+              (parameter
+                (this_member
+                  (property_identifier)))))))
+      (implicit_object
+        (pair
+          (this_member
+            (property_identifier))
+          (function
+            (parameters
+              (parameter
+                (identifier)))
+            (block
+              (binary_expression
+                (identifier)
+                (identifier))))))
+      (implicit_object
+        (pair
+          (property_identifier)
+          (function
+            (implicit_call
+              (this_member
+                (property_identifier))
+              (arguments
+                (binary_expression
+                  (this_member
+                    (property_identifier))
+                  (number)))))))))
+  (assignment
+    (member_expression
+      (identifier)
+      (property_identifier))
+    (identifier)))
+
+================================================================================
+Anonymous class and inheritance
+================================================================================
+module.exports = class
+  @keep: (lst, f) -> x for x in lst when f(x)
+
+class Binary extends BaseConverter
+  constructor: (input) ->
+    super(input, 2)
+
+---
+
+(source_file
+  (assignment
+    (member_expression
+      (identifier)
+      (property_identifier))
+    (class
+      (block
+        (comprehension
+          (implicit_object
+            (pair
+              (this_member
+                (property_identifier))
+              (function
+                (parameters
+                  (parameter
+                    (identifier))
+                  (parameter
+                    (identifier)))
+                (identifier))))
+          (identifier)
+          (identifier)
+          (call_expression
+            (identifier)
+            (arguments
+              (identifier)))))))
+  (class
+    (identifier)
+    (identifier)
+    (block
+      (implicit_object
+        (pair
+          (property_identifier)
+          (function
+            (parameters
+              (parameter
+                (identifier)))
+            (block
+              (call_expression
+                (super)
+                (arguments
+                  (identifier)
+                  (number))))))))))
+
+================================================================================
+Generators
+================================================================================
+codons = (strand) ->
+  i = 0
+  while i < strand.length
+    yield strand.substr(i, 3)
+    i += 3
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (function
+      (parameters
+        (parameter
+          (identifier)))
+      (block
+        (assignment
+          (identifier)
+          (number))
+        (while_expression
+          (binary_expression
+            (identifier)
+            (member_expression
+              (identifier)
+              (property_identifier)))
+          (block
+            (yield_expression
+              (call_expression
+                (member_expression
+                  (identifier)
+                  (property_identifier))
+                (arguments
+                  (identifier)
+                  (number))))
+            (compound_assignment
+              (identifier)
+              (number))))))))

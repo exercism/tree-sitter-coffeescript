@@ -1,0 +1,284 @@
+================================================================================
+If, else if and else
+================================================================================
+if n < 20
+  small n
+else if n < 100
+  medium n
+else
+  large n
+
+---
+
+(source_file
+  (if_expression
+    (binary_expression
+      (identifier)
+      (number))
+    (block
+      (implicit_call
+        (identifier)
+        (arguments
+          (identifier))))
+    (else_clause
+      (if_expression
+        (binary_expression
+          (identifier)
+          (number))
+        (block
+          (implicit_call
+            (identifier)
+            (arguments
+              (identifier))))
+        (else_clause
+          (block
+            (implicit_call
+              (identifier)
+              (arguments
+                (identifier)))))))))
+
+================================================================================
+Inline if and unless
+================================================================================
+label = if count > 1 then "#{count}" else ch
+return [] unless n
+return if not @matrix.length
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (if_expression
+      (binary_expression
+        (identifier)
+        (number))
+      (string
+        (interpolation
+          (identifier)))
+      (else_clause
+        (identifier))))
+  (postfix_conditional
+    (return_statement
+      (array))
+    (identifier))
+  (postfix_conditional
+    (return_statement)
+    (unary_expression
+      (member_expression
+        (this_member
+          (property_identifier))
+        (property_identifier)))))
+
+================================================================================
+Switch
+================================================================================
+switch nucleotide
+  when 'C' then 'G'
+  when 'G', 'g'
+    'C'
+  else throw new Error "Invalid input DNA."
+
+---
+
+(source_file
+  (switch_expression
+    (identifier)
+    (when_clause
+      (string)
+      (string))
+    (when_clause
+      (string)
+      (string)
+      (block
+        (string)))
+    (else_clause
+      (throw_expression
+        (implicit_call
+          (new_expression
+            (identifier))
+          (arguments
+            (string)))))))
+
+================================================================================
+Switch without a value
+================================================================================
+switch
+  when n % 15 is 0 then 'FizzBuzz'
+  else n
+
+---
+
+(source_file
+  (switch_expression
+    (when_clause
+      (binary_expression
+        (binary_expression
+          (identifier)
+          (number))
+        (number))
+      (string))
+    (else_clause
+      (identifier))))
+
+================================================================================
+For loops
+================================================================================
+for coin in coins
+  total += coin
+
+for score, letters of legacy
+  score
+
+for w in [max..min] by -1
+  w
+
+for [row, col] in cells
+  row
+
+---
+
+(source_file
+  (for_expression
+    (identifier)
+    (identifier)
+    (block
+      (compound_assignment
+        (identifier)
+        (identifier))))
+  (for_expression
+    (identifier)
+    (identifier)
+    (identifier)
+    (block
+      (identifier)))
+  (for_expression
+    (identifier)
+    (range
+      (identifier)
+      (identifier))
+    (unary_expression
+      (number))
+    (block
+      (identifier)))
+  (for_expression
+    (array
+      (identifier)
+      (identifier))
+    (identifier)
+    (block
+      (identifier))))
+
+================================================================================
+Comprehensions
+================================================================================
+evens = (x for x in xs when x % 2 is 0)
+zeros = (0 for [0..size])
+keep = (lst, f) -> x for x in lst when f(x)
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (parenthesized_expression
+      (comprehension
+        (identifier)
+        (identifier)
+        (identifier)
+        (binary_expression
+          (binary_expression
+            (identifier)
+            (number))
+          (number)))))
+  (assignment
+    (identifier)
+    (parenthesized_expression
+      (comprehension
+        (number)
+        (range
+          (number)
+          (identifier)))))
+  (comprehension
+    (assignment
+      (identifier)
+      (function
+        (parameters
+          (parameter
+            (identifier))
+          (parameter
+            (identifier)))
+        (identifier)))
+    (identifier)
+    (identifier)
+    (call_expression
+      (identifier)
+      (arguments
+        (identifier)))))
+
+================================================================================
+While, until and loop
+================================================================================
+while i < n
+  i++
+
+until done
+  step()
+
+loop
+  break if ready()
+
+---
+
+(source_file
+  (while_expression
+    (binary_expression
+      (identifier)
+      (identifier))
+    (block
+      (update_expression
+        (identifier))))
+  (while_expression
+    (identifier)
+    (block
+      (call_expression
+        (identifier)
+        (arguments))))
+  (loop_expression
+    (block
+      (postfix_conditional
+        (break_statement)
+        (call_expression
+          (identifier)
+          (arguments))))))
+
+================================================================================
+Try and catch
+================================================================================
+try
+  risky()
+catch error
+  log error
+finally
+  cleanup()
+
+---
+
+(source_file
+  (try_expression
+    (block
+      (call_expression
+        (identifier)
+        (arguments)))
+    (catch_clause
+      (identifier)
+      (block
+        (implicit_call
+          (identifier)
+          (arguments
+            (identifier)))))
+    (finally_clause
+      (block
+        (call_expression
+          (identifier)
+          (arguments))))))

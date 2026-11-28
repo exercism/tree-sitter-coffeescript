@@ -1,0 +1,53 @@
+================================================================================
+Line and block comments
+================================================================================
+# A comment
+x = 1 # after code
+###
+A block comment
+###
+y = 2
+
+---
+
+(source_file
+  (comment)
+  (assignment
+    (identifier)
+    (number))
+  (comment)
+  (comment)
+  (assignment
+    (identifier)
+    (number)))
+
+================================================================================
+Comments between chained calls
+================================================================================
+Array
+  .from phrase    # characters
+  .slice 0, 5     # first five
+  .join ''
+
+---
+
+(source_file
+  (implicit_call
+    (member_expression
+      (identifier)
+      (property_identifier))
+    (arguments
+      (implicit_call
+        (member_expression
+          (identifier)
+          (comment)
+          (property_identifier))
+        (arguments
+          (number)
+          (implicit_call
+            (member_expression
+              (number)
+              (comment)
+              (property_identifier))
+            (arguments
+              (string))))))))

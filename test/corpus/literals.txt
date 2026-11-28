@@ -1,0 +1,222 @@
+================================================================================
+Numbers
+================================================================================
+a = 42
+b = 1.5
+c = 0xff
+d = 1e9
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (number))
+  (assignment
+    (identifier)
+    (number))
+  (assignment
+    (identifier)
+    (number))
+  (assignment
+    (identifier)
+    (number)))
+
+================================================================================
+Booleans, null and undefined
+================================================================================
+flags = [true, false, yes, no, on, off, null, undefined]
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (array
+      (boolean)
+      (boolean)
+      (boolean)
+      (boolean)
+      (boolean)
+      (boolean)
+      (null)
+      (undefined))))
+
+================================================================================
+Arrays on several lines
+================================================================================
+colors = ['black', 'brown', 'red',
+          'green', 'blue']
+
+values = [
+  ["AEIOULNRST", 1]
+  ["DG", 2]
+]
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (array
+      (string)
+      (string)
+      (string)
+      (string)
+      (string)))
+  (assignment
+    (identifier)
+    (array
+      (array
+        (string)
+        (number))
+      (array
+        (string)
+        (number)))))
+
+================================================================================
+Ranges and slices
+================================================================================
+r = [1..10]
+s = [0...size]
+t = items[1..]
+u = text[i...i + n]
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (range
+      (number)
+      (number)))
+  (assignment
+    (identifier)
+    (range
+      (number)
+      (identifier)))
+  (assignment
+    (identifier)
+    (index_expression
+      (identifier)
+      (slice
+        (number))))
+  (assignment
+    (identifier)
+    (index_expression
+      (identifier)
+      (slice
+        (identifier)
+        (binary_expression
+          (identifier)
+          (identifier))))))
+
+================================================================================
+Objects with braces
+================================================================================
+visited = {0: []}
+pairs = { '[': ']', '{': '}' }
+result = {
+  moves: moves
+  goalBucket: first.name
+}
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (object
+      (pair
+        (number)
+        (array))))
+  (assignment
+    (identifier)
+    (object
+      (pair
+        (string)
+        (string))
+      (pair
+        (string)
+        (string))))
+  (assignment
+    (identifier)
+    (object
+      (pair
+        (property_identifier)
+        (identifier))
+      (pair
+        (property_identifier)
+        (member_expression
+          (identifier)
+          (property_identifier))))))
+
+================================================================================
+Implicit objects
+================================================================================
+translate =
+  G: 'C'
+  C: 'G'
+
+turns = "north": "east", "east": "south"
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (block
+      (implicit_object
+        (pair
+          (property_identifier)
+          (string)))
+      (implicit_object
+        (pair
+          (property_identifier)
+          (string)))))
+  (assignment
+    (identifier)
+    (implicit_object
+      (pair
+        (string)
+        (string))
+      (pair
+        (string)
+        (string)))))
+
+================================================================================
+Regular expressions
+================================================================================
+valid = /^\d{9}[\dX]$/.test code
+clean = text.replace /-/g, ''
+match = text.match ///#{x}///g
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (implicit_call
+      (member_expression
+        (regex)
+        (property_identifier))
+      (arguments
+        (identifier))))
+  (assignment
+    (identifier)
+    (implicit_call
+      (member_expression
+        (identifier)
+        (property_identifier))
+      (arguments
+        (regex)
+        (string))))
+  (assignment
+    (identifier)
+    (binary_expression
+      (binary_expression
+        (member_expression
+          (identifier)
+          (property_identifier))
+        (regex))
+      (identifier))))

@@ -1,0 +1,92 @@
+================================================================================
+Functions with parameters and defaults
+================================================================================
+twoFer = (name = "you") ->
+  "One for #{name}, one for me."
+
+square = (x) -> x * x
+noop = ->
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (function
+      (parameters
+        (parameter
+          (identifier)
+          (string)))
+      (block
+        (string
+          (interpolation
+            (identifier))))))
+  (assignment
+    (identifier)
+    (function
+      (parameters
+        (parameter
+          (identifier)))
+      (binary_expression
+        (identifier)
+        (identifier))))
+  (assignment
+    (identifier)
+    (function)))
+
+================================================================================
+Parameters with splats, destructuring and this
+================================================================================
+f = (first, rest...) -> rest
+g = ({bucketOne, bucketTwo}) -> bucketOne
+h = (@value = null) ->
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (function
+      (parameters
+        (parameter
+          (identifier))
+        (parameter
+          (identifier)))
+      (identifier)))
+  (assignment
+    (identifier)
+    (function
+      (parameters
+        (parameter
+          (object
+            (shorthand_property_identifier)
+            (shorthand_property_identifier))))
+      (identifier)))
+  (assignment
+    (identifier)
+    (function
+      (parameters
+        (parameter
+          (this_member
+            (property_identifier))
+          (null))))))
+
+================================================================================
+Bound functions
+================================================================================
+handler = (event) => @handle event
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (function
+      (parameters
+        (parameter
+          (identifier)))
+      (implicit_call
+        (this_member
+          (property_identifier))
+        (arguments
+          (identifier))))))

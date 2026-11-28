@@ -1,0 +1,151 @@
+================================================================================
+Word operators
+================================================================================
+ok = a is b and c isnt d or not e
+found = x in list
+missing = y not in list
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (binary_expression
+      (binary_expression
+        (binary_expression
+          (identifier)
+          (identifier))
+        (binary_expression
+          (identifier)
+          (identifier)))
+      (unary_expression
+        (identifier))))
+  (assignment
+    (identifier)
+    (binary_expression
+      (identifier)
+      (identifier)))
+  (assignment
+    (identifier)
+    (binary_expression
+      (identifier)
+      (identifier))))
+
+================================================================================
+Chained comparison and power
+================================================================================
+inside = 0 <= row < size
+p = 3 ** index
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (binary_expression
+      (binary_expression
+        (number)
+        (identifier))
+      (identifier)))
+  (assignment
+    (identifier)
+    (binary_expression
+      (number)
+      (identifier))))
+
+================================================================================
+Existence and soaks
+================================================================================
+x = a?
+y = @next?.value
+z = counts[n] ? 0
+module?.exports = Thing
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (existence_expression
+      (identifier)))
+  (assignment
+    (identifier)
+    (member_expression
+      (this_member
+        (property_identifier))
+      (property_identifier)))
+  (assignment
+    (identifier)
+    (binary_expression
+      (index_expression
+        (identifier)
+        (identifier))
+      (number)))
+  (assignment
+    (member_expression
+      (identifier)
+      (property_identifier))
+    (identifier)))
+
+================================================================================
+Assignment forms
+================================================================================
+total += value
+name ?= "you"
+{weight, value} = item
+[a, b] = [b, a]
+
+---
+
+(source_file
+  (compound_assignment
+    (identifier)
+    (identifier))
+  (compound_assignment
+    (identifier)
+    (string))
+  (assignment
+    (object
+      (shorthand_property_identifier)
+      (shorthand_property_identifier))
+    (identifier))
+  (assignment
+    (array
+      (identifier)
+      (identifier))
+    (array
+      (identifier)
+      (identifier))))
+
+================================================================================
+Prototype access
+================================================================================
+Array::accumulate = (fn) -> fn(x) for x in @
+has = typeof Array::map is 'function'
+
+---
+
+(source_file
+  (comprehension
+    (assignment
+      (prototype_expression
+        (identifier)
+        (property_identifier))
+      (function
+        (parameters
+          (parameter
+            (identifier)))
+        (call_expression
+          (identifier)
+          (arguments
+            (identifier)))))
+    (identifier)
+    (this))
+  (assignment
+    (identifier)
+    (binary_expression
+      (unary_expression
+        (prototype_expression
+          (identifier)
+          (property_identifier)))
+      (string))))

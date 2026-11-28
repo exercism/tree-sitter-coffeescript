@@ -1,0 +1,272 @@
+================================================================================
+Calls with and without brackets
+================================================================================
+Math.max(a, b)
+queue.push updatedBalance
+working.slice 0, -3
+throw new Error "target can't be negative" if targetBalance < 0
+
+---
+
+(source_file
+  (call_expression
+    (member_expression
+      (identifier)
+      (property_identifier))
+    (arguments
+      (identifier)
+      (identifier)))
+  (implicit_call
+    (member_expression
+      (identifier)
+      (property_identifier))
+    (arguments
+      (identifier)))
+  (implicit_call
+    (member_expression
+      (identifier)
+      (property_identifier))
+    (arguments
+      (number)
+      (unary_expression
+        (number))))
+  (postfix_conditional
+    (throw_expression
+      (implicit_call
+        (new_expression
+          (identifier))
+        (arguments
+          (string))))
+    (binary_expression
+      (identifier)
+      (number))))
+
+================================================================================
+Spaces decide between a call and an operator
+================================================================================
+a = b - 1
+c = d -1
+e = f /2
+g = h // 2
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (binary_expression
+      (identifier)
+      (number)))
+  (assignment
+    (identifier)
+    (implicit_call
+      (identifier)
+      (arguments
+        (unary_expression
+          (number)))))
+  (assignment
+    (identifier)
+    (binary_expression
+      (identifier)
+      (number)))
+  (assignment
+    (identifier)
+    (binary_expression
+      (identifier)
+      (number))))
+
+================================================================================
+Function arguments
+================================================================================
+words.filter (word) -> word isnt ''
+res = Array(n).fill(null).map -> Array(n).fill null
+
+---
+
+(source_file
+  (implicit_call
+    (member_expression
+      (identifier)
+      (property_identifier))
+    (arguments
+      (function
+        (parameters
+          (parameter
+            (identifier)))
+        (binary_expression
+          (identifier)
+          (string)))))
+  (assignment
+    (identifier)
+    (implicit_call
+      (member_expression
+        (call_expression
+          (member_expression
+            (call_expression
+              (identifier)
+              (arguments
+                (identifier)))
+            (property_identifier))
+          (arguments
+            (null)))
+        (property_identifier))
+      (arguments
+        (function
+          (implicit_call
+            (member_expression
+              (call_expression
+                (identifier)
+                (arguments
+                  (identifier)))
+              (property_identifier))
+            (arguments
+              (null))))))))
+
+================================================================================
+A chain that carries on after a function argument
+================================================================================
+strand1.split("")
+  .filter (elem, i) -> elem != strand2[i]
+  .length
+
+[startVerse..endVerse].map (verse) =>
+  verse * 2
+.join '\n'
+
+---
+
+(source_file
+  (implicit_call
+    (member_expression
+      (call_expression
+        (member_expression
+          (identifier)
+          (property_identifier))
+        (arguments
+          (string)))
+      (property_identifier))
+    (arguments
+      (function
+        (parameters
+          (parameter
+            (identifier))
+          (parameter
+            (identifier)))
+        (binary_expression
+          (identifier)
+          (member_expression
+            (index_expression
+              (identifier)
+              (identifier))
+            (property_identifier))))))
+  (implicit_call
+    (member_expression
+      (implicit_call
+        (member_expression
+          (range
+            (identifier)
+            (identifier))
+          (property_identifier))
+        (arguments
+          (function
+            (parameters
+              (parameter
+                (identifier)))
+            (block
+              (binary_expression
+                (identifier)
+                (number))))))
+      (property_identifier))
+    (arguments
+      (string))))
+
+================================================================================
+A trailing argument after an indented function
+================================================================================
+total = processed
+  .split('')
+  .reduce (carry, val, pos) ->
+    carry + val * (10 - pos)
+  , 0
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (implicit_call
+      (member_expression
+        (call_expression
+          (member_expression
+            (identifier)
+            (property_identifier))
+          (arguments
+            (string)))
+        (property_identifier))
+      (arguments
+        (function
+          (parameters
+            (parameter
+              (identifier))
+            (parameter
+              (identifier))
+            (parameter
+              (identifier)))
+          (block
+            (binary_expression
+              (identifier)
+              (binary_expression
+                (identifier)
+                (parenthesized_expression
+                  (binary_expression
+                    (number)
+                    (identifier)))))))
+        (number)))))
+
+================================================================================
+A block that ends at a closing bracket
+================================================================================
+text.split('').map((char) =>
+  if char.match(/[a-z]/)
+    shift char
+  else
+    char).join ''
+
+---
+
+(source_file
+  (implicit_call
+    (member_expression
+      (call_expression
+        (member_expression
+          (call_expression
+            (member_expression
+              (identifier)
+              (property_identifier))
+            (arguments
+              (string)))
+          (property_identifier))
+        (arguments
+          (function
+            (parameters
+              (parameter
+                (identifier)))
+            (block
+              (if_expression
+                (call_expression
+                  (member_expression
+                    (identifier)
+                    (property_identifier))
+                  (arguments
+                    (regex)))
+                (block
+                  (implicit_call
+                    (identifier)
+                    (arguments
+                      (identifier))))
+                (else_clause
+                  (block
+                    (identifier))))))))
+      (property_identifier))
+    (arguments
+      (string))))

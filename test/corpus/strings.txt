@@ -1,0 +1,80 @@
+================================================================================
+Single and double quoted strings
+================================================================================
+a = 'single'
+b = "double"
+c = "with \"escapes\""
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (string))
+  (assignment
+    (identifier)
+    (string))
+  (assignment
+    (identifier)
+    (string
+      (escape_sequence)
+      (escape_sequence))))
+
+================================================================================
+Interpolation
+================================================================================
+line = "#{count} #{pluralize count} of beer"
+nested = "On the #{@days[verse-1]} day: #{gifts.join ' '}"
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (string
+      (interpolation
+        (identifier))
+      (interpolation
+        (implicit_call
+          (identifier)
+          (arguments
+            (identifier))))))
+  (assignment
+    (identifier)
+    (string
+      (interpolation
+        (index_expression
+          (this_member
+            (property_identifier))
+          (binary_expression
+            (identifier)
+            (number))))
+      (interpolation
+        (implicit_call
+          (member_expression
+            (identifier)
+            (property_identifier))
+          (arguments
+            (string)))))))
+
+================================================================================
+Block strings
+================================================================================
+code = """
+  hello #{name}
+  """
+raw = '''
+  plain
+  '''
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (string
+      (interpolation
+        (identifier))))
+  (assignment
+    (identifier)
+    (string)))
